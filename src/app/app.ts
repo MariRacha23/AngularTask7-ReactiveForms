@@ -1,9 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CompanyForm } from './company-form/company-form';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [CompanyForm],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

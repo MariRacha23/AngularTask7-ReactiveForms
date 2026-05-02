@@ -1,0 +1,45 @@
+<div class="form-wrapper">
+  <form [formGroup]="companyForm" (ngSubmit)="onSubmit()">
+    
+    <input type="text" formControlName="name" placeholder="დასახელება">
+    <label>შეიყვანეთ მაქსიმუმ 11 ნიშნა რიცხვი</label>
+    <input type="text" formControlName="idCode" maxlength="11" placeholder="საიდენტიფიკაციო კოდი">
+    
+    <label>დაარსების თარიღი (2000-2026):</label>
+    <input type="date" formControlName="foundedDate">
+    @if (companyForm.get('foundedDate')?.errors?.['invalidYear']) {
+      <small style="color: red;">წელი უნდა იყოს 2000-დან 2026-მდე!</small>
+    }
+
+    <div class="checkbox-group">
+  @for (s of spheres; track $index) {
+    <div>
+      <input type="checkbox" [value]="s.id" (change)="onCheckboxChange($event)"> {{s.name}}
+    </div>
+  }
+</div>
+
+    <div class="status-msg">
+      @let count = companyForm.get('selectedSpheres')?.value.length;
+      @if (count > 3) {
+        <span style="color: green;">მრავალპროფილური კომპანია</span>
+      } @else if (count > 0 && count <= 3) {
+        <span style="color: red;">ვიწრო მიმართულება</span>
+      }
+    </div>
+
+    <button type="submit" [disabled]="companyForm.invalid">დადასტურება</button>
+  </form>
+
+  @if (submittedData()) {
+    <div class="display-result">
+      <h3>მიღებული ინფორმაცია:</h3>
+      <ul>
+        <li>სახელი: {{ submittedData().name }}</li>
+        <li>კოდი: {{ submittedData().idCode }}</li>
+        <li>თარიღი: {{ submittedData().foundedDate }}</li>
+        <li>სფეროები: {{ getSphereNames(submittedData().selectedSpheres) }}</li>
+      </ul>
+    </div>
+  }
+</div>
